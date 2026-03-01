@@ -1,0 +1,410 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #f5f5f7;
+    --accent-color: #2997ff;
+    --gray-text: #86868b;
+    --section-padding: 100px 20px;
+    
+    /* Cores do iPhone (Dinâmicas) */
+    --phone-titanium: #6e6e73;
+    --phone-blue: #212e3d;
+    --phone-silver: #e3e4e5;
+    --phone-gold: #d4c5b0;
+    
+    --current-phone-color: var(--phone-titanium);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Utilitários de Animação */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: var(--gray-text);
+    margin-bottom: 40px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    margin-bottom: 10px;
+    transform: scale(1.15);
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6));
+}
+
+.hero-link {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    text-decoration: none;
+    border-radius: 980px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-link:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+/* Showcase & Color Picker */
+.showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--section-padding);
+    background-color: #000;
+    scroll-margin-top: 60px;
+}
+
+/* Imagem do iPhone na vitrine */
+.phone-image {
+    width: 100%;
+    max-width: 400px; /* Ajuste conforme o tamanho das suas imagens */
+    height: auto;
+    margin-bottom: 50px;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+}
+
+/* Controles de Cor */
+.color-selector {
+    text-align: center;
+}
+
+.color-label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.color-options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    background: rgba(255,255,255,0.1);
+    padding: 15px 25px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-btn.active {
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+/* Features Grid */
+.features {
+    padding: var(--section-padding);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    scroll-margin-top: 120px;
+}
+
+.card {
+    background: #151516;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 160px;
+    transition: transform 0.3s;
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    background: #1c1c1d;
+}
+
+.card h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: var(--gray-text);
+}
+
+.card strong {
+    font-size: 1.8rem;
+    color: #ff9500;
+    display: block;
+    line-height: 1.1;
+}
+
+.card-desc {
+    margin-top: 10px;
+    color: #86868b;
+}
+
+.card-bg-text {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+}
+
+/* Cards de Design */
+.design-card {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.design-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.5s ease;
+}
+
+.design-card:hover img {
+    transform: scale(1.05);
+}
+
+.design-card h3, 
+.design-card p {
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.big-card {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 450px;
+    background: linear-gradient(135deg, #000000, #434343);
+    border-radius: 30px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px;
+    overflow: hidden;
+}
+
+.chip-text {
+    font-size: 8rem;
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #2997ff, #af52de);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Botão de Compra */
+.cta-section {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.cta-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.cta-price {
+    color: var(--gray-text);
+    margin-bottom: 40px;
+}
+
+.btn-buy {
+    background: var(--accent-color);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background 0.3s;
+}
+
+.btn-buy:hover {
+    background: #0077ed;
+}
+
+footer {
+    background: #111;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray-text);
+    border-top: 1px solid #333;
+}
+
+.footer-links {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--text-color);
+}
+
+.footer-note {
+    margin-top: 10px;
+}
+
+/* Seção de Cards Duplos (Novo) */
+.dual-section {
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: center;
+}
+
+.dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.gradient-card {
+    background: linear-gradient(180deg, #000000 0%, #2c2c2e 100%);
+    border-radius: 30px;
+    padding: 50px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gradient-card:hover {
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .dual-grid {
+        grid-template-columns: 1fr;
+    }
+}
